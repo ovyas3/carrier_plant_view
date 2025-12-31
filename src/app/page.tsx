@@ -10,9 +10,9 @@ import { HorizontalTabNavigator } from "@/components/HorizontalTabNavigator";
 import { GlobalFilters, GlobalFilterState } from "@/components/GlobalFilters";
 import { ExecutionFunnel } from "@/components/ExecutionFunnel";
 import { ExceptionsWorkbench } from "@/components/ExceptionsWorkbench";
+import FunnelChart from "@/components/FunnelChart";
 import {
   summaryMetrics,
-  dimensionMetrics,
   funnelStages,
   funnelByMill,
   funnelByProduct,
@@ -30,10 +30,13 @@ import {
   Box,
   Truck,
   Trophy,
+  LayoutGrid,
+  List,
 } from "lucide-react";
 
 export default function PlaneOverview() {
   const [activeTab, setActiveTab] = useState("overview");
+  const [viewMode, setViewMode] = useState<"funnel" | "simple">("funnel");
   const [filters, setFilters] = useState<GlobalFilterState>({
     zones: [],
     mills: [],
@@ -213,6 +216,34 @@ export default function PlaneOverview() {
                   Execution Funnel
                 </h2>
                 <div className="flex items-center gap-4">
+                  {/* View Toggle (Only for Overall) */}
+                  {groupBy === "Overall" && (
+                    <div className="flex bg-slate-50 p-1 rounded-lg border border-slate-200">
+                      <button
+                        onClick={() => setViewMode("funnel")}
+                        className={`p-1.5 rounded-md transition-all ${
+                          viewMode === "funnel"
+                            ? "bg-white shadow text-indigo-600"
+                            : "text-slate-400 hover:text-slate-600"
+                        }`}
+                        title="Funnel View"
+                      >
+                        <List size={14} />
+                      </button>
+                      <button
+                        onClick={() => setViewMode("simple")}
+                        className={`p-1.5 rounded-md transition-all ${
+                          viewMode === "simple"
+                            ? "bg-white shadow text-indigo-600"
+                            : "text-slate-400 hover:text-slate-600"
+                        }`}
+                        title="Grid View"
+                      >
+                        <LayoutGrid size={14} />
+                      </button>
+                    </div>
+                  )}
+
                   {/* Visual Mock for Group By */}
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-medium text-slate-500">
@@ -233,34 +264,34 @@ export default function PlaneOverview() {
               </div>
 
               <div className="p-6 overflow-x-auto">
-                {/* Scenario 1: Overall (Single Row) */}
-                {groupBy === "Overall" && (
-                  <div className="flex items-center justify-between gap-4 min-w-[800px]">
-                    {funnelStages.map((stage, i) => {
-                      // Check if this stage should show truck count (Allocated/Accepted do not have it)
+                {/* Scenario 1: Overall (Single Row) - Funnel View */}
+                {groupBy === "Overall" && viewMode === "funnel" && (
+                  <FunnelChart data={funnelStages} />
+                )}
+
+                {/* Scenario 1b: Overall - Simple Grid View */}
+                {groupBy === "Overall" && viewMode === "simple" && (
+                  <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4">
+                    {funnelStages.map((stage) => {
                       const showTruckCount =
                         stage.id !== "allocated" && stage.id !== "accepted";
                       return (
-                        <div key={stage.id} className="relative flex-1">
-                          {i < funnelStages.length - 1 && (
-                            <div className="absolute top-1/2 -right-3 w-6 h-[2px] bg-slate-200 z-0" />
-                          )}
-                          <div className="relative z-10 bg-white border border-slate-200 rounded-xl p-4 shadow-sm hover:shadow-md hover:border-indigo-200 transition-all cursor-pointer group flex flex-col items-center text-center gap-1">
-                            <div className="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2 truncate max-w-full px-1">
-                              {stage.label}
+                        <div
+                          key={stage.id}
+                          className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm hover:shadow-md transition-all flex flex-col items-center text-center gap-2"
+                        >
+                          <div className="text-xs font-bold text-slate-500 uppercase tracking-wide">
+                            {stage.label}
+                          </div>
+                          <div className="mt-1">
+                            <div className="text-xl font-bold text-slate-800">
+                              {showTruckCount ? stage.count : stage.capacity}
                             </div>
-                            <div className="flex flex-col gap-0.5 items-center">
-                              {/* Primary Metric: Truck Count or Capacity if count missing */}
-                              <span className="text-lg font-bold text-slate-800 group-hover:text-indigo-600 transition-colors">
-                                {showTruckCount ? stage.count : stage.capacity}
-                              </span>
-                              {/* Secondary Metric: Capacity (only if count shown) */}
-                              {showTruckCount && (
-                                <span className="text-xs font-semibold text-slate-400 bg-slate-50 px-2 py-0.5 rounded-full border border-slate-100 inline-block">
-                                  {stage.capacity}
-                                </span>
-                              )}
-                            </div>
+                            {showTruckCount && (
+                              <div className="text-xs text-slate-400 font-medium mt-1">
+                                {stage.capacity}
+                              </div>
+                            )}
                           </div>
                         </div>
                       );

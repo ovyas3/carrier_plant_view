@@ -113,7 +113,7 @@ export interface GroupedFunnelRow {
 
 export const funnelByMill: GroupedFunnelRow[] = [
   {
-    groupName: "Plate Mill",
+    groupName: "PLATEMILL",
     stages: [
       {
         id: "allocated",
@@ -135,29 +135,56 @@ export const funnelByMill: GroupedFunnelRow[] = [
     ],
   },
   {
-    groupName: "Rail Mill",
+    groupName: "BARMILL",
     stages: [
       {
         id: "allocated",
         label: "Allocated",
         count: undefined,
-        capacity: "7,500 MT",
+        capacity: "8,000 MT",
       },
       {
         id: "accepted",
         label: "Accepted",
         count: undefined,
-        capacity: "6,000 MT",
+        capacity: "7,500 MT",
       },
-      { id: "assigned", label: "Assigned", count: "100", capacity: "5,000 MT" },
-      { id: "gate_in", label: "Gate In", count: "30", capacity: "1,500 MT" },
-      { id: "mill_in", label: "Loading", count: "15", capacity: "750 MT" },
-      { id: "inv", label: "Invoicing", count: "10", capacity: "500 MT" },
-      { id: "fulfilled", label: "Gate Out", count: "10", capacity: "500 MT" },
+      { id: "assigned", label: "Assigned", count: "150", capacity: "7,000 MT" },
+      { id: "gate_in", label: "Gate In", count: "60", capacity: "3,000 MT" },
+      { id: "mill_in", label: "Loading", count: "40", capacity: "2,000 MT" },
+      { id: "inv", label: "Invoicing", count: "30", capacity: "1,500 MT" },
+      { id: "fulfilled", label: "Gate Out", count: "25", capacity: "1,250 MT" },
     ],
   },
   {
-    groupName: "Semis",
+    groupName: "HSM",
+    stages: [
+      {
+        id: "allocated",
+        label: "Allocated",
+        count: undefined,
+        capacity: "12,000 MT",
+      },
+      {
+        id: "accepted",
+        label: "Accepted",
+        count: undefined,
+        capacity: "11,000 MT",
+      },
+      {
+        id: "assigned",
+        label: "Assigned",
+        count: "200",
+        capacity: "10,000 MT",
+      },
+      { id: "gate_in", label: "Gate In", count: "90", capacity: "4,500 MT" },
+      { id: "mill_in", label: "Loading", count: "70", capacity: "3,500 MT" },
+      { id: "inv", label: "Invoicing", count: "60", capacity: "3,000 MT" },
+      { id: "fulfilled", label: "Gate Out", count: "50", capacity: "2,500 MT" },
+    ],
+  },
+  {
+    groupName: "CRM",
     stages: [
       {
         id: "allocated",
@@ -169,9 +196,31 @@ export const funnelByMill: GroupedFunnelRow[] = [
         id: "accepted",
         label: "Accepted",
         count: undefined,
-        capacity: "4,500 MT",
+        capacity: "4,800 MT",
       },
-      { id: "assigned", label: "Assigned", count: "70", capacity: "3,500 MT" },
+      { id: "assigned", label: "Assigned", count: "80", capacity: "4,000 MT" },
+      { id: "gate_in", label: "Gate In", count: "30", capacity: "1,500 MT" },
+      { id: "mill_in", label: "Loading", count: "20", capacity: "1,000 MT" },
+      { id: "inv", label: "Invoicing", count: "15", capacity: "750 MT" },
+      { id: "fulfilled", label: "Gate Out", count: "10", capacity: "500 MT" },
+    ],
+  },
+  {
+    groupName: "SEMIS",
+    stages: [
+      {
+        id: "allocated",
+        label: "Allocated",
+        count: undefined,
+        capacity: "4,000 MT",
+      },
+      {
+        id: "accepted",
+        label: "Accepted",
+        count: undefined,
+        capacity: "3,500 MT",
+      },
+      { id: "assigned", label: "Assigned", count: "60", capacity: "3,000 MT" },
       { id: "gate_in", label: "Gate In", count: "10", capacity: "500 MT" },
       { id: "mill_in", label: "Loading", count: "5", capacity: "250 MT" },
       { id: "inv", label: "Invoicing", count: "5", capacity: "250 MT" },
@@ -182,29 +231,51 @@ export const funnelByMill: GroupedFunnelRow[] = [
 
 export const funnelByProduct: GroupedFunnelRow[] = [
   {
-    groupName: "Plate",
+    groupName: "PLATES",
     stages: [
       {
         id: "allocated",
         label: "Allocated",
         count: undefined,
-        capacity: "9,000 MT",
+        capacity: "7,000 MT",
       },
       {
         id: "accepted",
         label: "Accepted",
         count: undefined,
-        capacity: "8,500 MT",
+        capacity: "6,500 MT",
       },
-      { id: "assigned", label: "Assigned", count: "160", capacity: "8,000 MT" },
-      { id: "gate_in", label: "Gate In", count: "60", capacity: "3,000 MT" },
-      { id: "mill_in", label: "Loading", count: "40", capacity: "2,000 MT" },
-      { id: "inv", label: "Invoicing", count: "20", capacity: "1,000 MT" },
-      { id: "fulfilled", label: "Gate Out", count: "20", capacity: "1,000 MT" },
+      { id: "assigned", label: "Assigned", count: "140", capacity: "6,000 MT" },
+      { id: "gate_in", label: "Gate In", count: "50", capacity: "2,500 MT" },
+      { id: "mill_in", label: "Loading", count: "35", capacity: "1,750 MT" },
+      { id: "inv", label: "Invoicing", count: "30", capacity: "1,500 MT" },
+      { id: "fulfilled", label: "Gate Out", count: "25", capacity: "1,250 MT" },
     ],
   },
   {
-    groupName: "Rail Mill (Rail)",
+    groupName: "TMT",
+    stages: [
+      {
+        id: "allocated",
+        label: "Allocated",
+        count: undefined,
+        capacity: "8,000 MT",
+      },
+      {
+        id: "accepted",
+        label: "Accepted",
+        count: undefined,
+        capacity: "7,500 MT",
+      },
+      { id: "assigned", label: "Assigned", count: "150", capacity: "7,000 MT" },
+      { id: "gate_in", label: "Gate In", count: "60", capacity: "3,000 MT" },
+      { id: "mill_in", label: "Loading", count: "40", capacity: "2,000 MT" },
+      { id: "inv", label: "Invoicing", count: "30", capacity: "1,500 MT" },
+      { id: "fulfilled", label: "Gate Out", count: "25", capacity: "1,250 MT" },
+    ],
+  },
+  {
+    groupName: "HR COILS",
     stages: [
       {
         id: "allocated",
@@ -216,13 +287,13 @@ export const funnelByProduct: GroupedFunnelRow[] = [
         id: "accepted",
         label: "Accepted",
         count: undefined,
-        capacity: "5,000 MT",
+        capacity: "5,500 MT",
       },
-      { id: "assigned", label: "Assigned", count: "80", capacity: "4,000 MT" },
-      { id: "gate_in", label: "Gate In", count: "30", capacity: "1,500 MT" },
-      { id: "mill_in", label: "Loading", count: "20", capacity: "1,000 MT" },
-      { id: "inv", label: "Invoicing", count: "15", capacity: "750 MT" },
-      { id: "fulfilled", label: "Gate Out", count: "15", capacity: "750 MT" },
+      { id: "assigned", label: "Assigned", count: "100", capacity: "5,000 MT" },
+      { id: "gate_in", label: "Gate In", count: "40", capacity: "2,000 MT" },
+      { id: "mill_in", label: "Loading", count: "30", capacity: "1,500 MT" },
+      { id: "inv", label: "Invoicing", count: "25", capacity: "1,250 MT" },
+      { id: "fulfilled", label: "Gate Out", count: "20", capacity: "1,000 MT" },
     ],
   },
 ];

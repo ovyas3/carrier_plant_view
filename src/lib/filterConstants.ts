@@ -34,25 +34,29 @@ export const ALL_STATES = Object.values(ZONE_STATE_MAP).flat().sort();
 // };
 
 export const MILL_HIERARCHY: Record<string, string[]> = {
-  'Plate Mill': [
-    'Plate',
-    'Coil'
+  'BARMILL': [
+    'TMT'
   ],
-  'Rail Mill': [
-    'Long Rail',
-    'Rail Mill (Rail)',
-    'Rail Mill (Structure)',
-    'Sheet Pile'
+  'CUT & BEND': [],
+  'SEMIS': [
+    'Slabs',
+    'Billets'
   ],
-  'Semis': [
-    'Billet',
-    'Round',
-    'Slab',
-    'Beam Blank'
+  'PLATEMILL': [
+    'PLATES'
   ],
-  'SPM': [
-    'Structure'
+  'HSM': [
+    'HR COILS'
   ],
+  'CRM': [
+    'HRPO',
+    'CRFH',
+    'HRSPO'
+  ],
+  'CGL': [
+    'GP COIL',
+    'CGL'
+  ]
 };
 
 
