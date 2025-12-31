@@ -113,7 +113,7 @@ export interface GroupedFunnelRow {
 
 export const funnelByMill: GroupedFunnelRow[] = [
   {
-    groupName: "PLATEMILL",
+    groupName: "PLATE MILL",
     stages: [
       {
         id: "allocated",
@@ -135,7 +135,7 @@ export const funnelByMill: GroupedFunnelRow[] = [
     ],
   },
   {
-    groupName: "BARMILL",
+    groupName: "BAR MILL",
     stages: [
       {
         id: "allocated",
