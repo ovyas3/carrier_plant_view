@@ -28,7 +28,7 @@ export const summaryMetrics = [
     iconColor: "#4CAF50",
   },
   {
-    title: "In-Transit (MT)",
+    title: "Processing (MT)",
     value: "8,500",
     // subtitle: "180 Vehicles",
     // trend: { value: "+12%", isPositive: true },
