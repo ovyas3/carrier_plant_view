@@ -9,7 +9,7 @@ import {
   MILL_OPTIONS,
   MILL_HIERARCHY,
   ALL_STATES,
-  CARRIER_OPTIONS,
+  SHIPPER_OPTIONS,
   SHIP_TO_PARTY_OPTIONS,
 } from "@/lib/filterConstants";
 
@@ -18,7 +18,7 @@ export interface GlobalFilterState {
   mills: string[];
   materials: string[];
   states: string[];
-  carriers: string[];
+  shippers: string[]; // Renamed from carriers
   shipToParty: string | null;
 }
 
@@ -101,8 +101,8 @@ export const GlobalFilters: React.FC<GlobalFiltersProps> = ({
     onChange({ ...filters, states: values });
   };
 
-  const handleCarrierChange = (values: string[]) => {
-    onChange({ ...filters, carriers: values });
+  const handleShipperChange = (values: string[]) => {
+    onChange({ ...filters, shippers: values });
   };
 
   const handleShipToPartyChange = (option: any) => {
@@ -118,7 +118,7 @@ export const GlobalFilters: React.FC<GlobalFiltersProps> = ({
   const activeFiltersCount =
     filters.zones.length +
     filters.states.length +
-    filters.carriers.length +
+    filters.shippers.length +
     (filters.shipToParty ? 1 : 0);
 
   return (
@@ -308,25 +308,25 @@ export const GlobalFilters: React.FC<GlobalFiltersProps> = ({
                 />
               </div>
 
-              {/* Carrier Filter */}
+              {/* Shipper Filter (Renamed from Carrier) */}
               <div className="space-y-2">
                 <label className="text-sm font-semibold text-slate-700">
-                  Carrier
+                  Shipper
                 </label>
                 <MultiSelect
-                  options={CARRIER_OPTIONS.map((opt) => ({
+                  options={SHIPPER_OPTIONS.map((opt) => ({
                     id: opt.value,
                     label: opt.label,
                     value: opt.value,
-                    selected: filters.carriers.includes(opt.value),
+                    selected: filters.shippers.includes(opt.value),
                   }))}
                   onChange={(newOptions: any[]) => {
                     const selectedValues = newOptions
                       .filter((o: any) => o.selected)
                       .map((o: any) => o.value);
-                    handleCarrierChange(selectedValues);
+                    handleShipperChange(selectedValues);
                   }}
-                  label="Select Carrier"
+                  label="Select Shipper"
                 />
               </div>
             </div>
@@ -339,7 +339,7 @@ export const GlobalFilters: React.FC<GlobalFiltersProps> = ({
                     ...filters,
                     zones: [],
                     states: [],
-                    carriers: [],
+                    shippers: [],
                     shipToParty: null,
                   });
                   setIsSidebarOpen(false);

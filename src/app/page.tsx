@@ -10,6 +10,7 @@ import { HorizontalTabNavigator } from "@/components/HorizontalTabNavigator";
 import { GlobalFilters, GlobalFilterState } from "@/components/GlobalFilters";
 import { ExecutionFunnel } from "@/components/ExecutionFunnel";
 import { ExceptionsWorkbench } from "@/components/ExceptionsWorkbench";
+import { LoadDashboardTable } from "@/components/LoadDashboardTable";
 import FunnelChart from "@/components/FunnelChart";
 import {
   summaryMetrics,
@@ -19,6 +20,7 @@ import {
   funnelByZone,
   topDrivers,
   vehicleMix,
+  carrierFunnelStages,
 } from "@/lib/mockData";
 import {
   LayoutDashboard,
@@ -37,12 +39,14 @@ import {
 export default function PlaneOverview() {
   const [activeTab, setActiveTab] = useState("overview");
   const [viewMode, setViewMode] = useState<"funnel" | "simple">("funnel");
+  const [fromDate, setFromDate] = useState("2026-01-06");
+  const [toDate, setToDate] = useState("2026-01-09");
   const [filters, setFilters] = useState<GlobalFilterState>({
     zones: [],
     mills: [],
     materials: [],
     states: [],
-    carriers: [],
+    shippers: [],
     shipToParty: null,
   });
 
@@ -122,7 +126,7 @@ export default function PlaneOverview() {
             </div>
             <div className="flex items-center gap-3">
               <h1 className="text-2xl font-bold text-slate-900 tracking-tight">
-                Execution Overview{" "}
+                Carrier Load Dashboard{" "}
                 <span className="text-slate-400 font-normal">
                   #EXE-2024-12-26
                 </span>
@@ -134,10 +138,29 @@ export default function PlaneOverview() {
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="hidden md:flex items-center gap-2 px-3 py-1.5 bg-slate-50 rounded-md border border-slate-200 text-sm font-medium text-slate-600">
-              <Calendar size={16} />
-              Today, Dec 26
-            </span>
+            <div className="hidden md:flex items-center gap-2 bg-slate-50 rounded-md border border-slate-200 px-3 py-1.5">
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-medium text-slate-500">
+                  From:
+                </span>
+                <input
+                  type="date"
+                  value={fromDate}
+                  onChange={(e) => setFromDate(e.target.value)}
+                  className="bg-transparent text-sm font-medium text-slate-600 outline-none cursor-pointer"
+                />
+              </div>
+              <div className="w-px h-4 bg-slate-300 mx-1"></div>
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-medium text-slate-500">To:</span>
+                <input
+                  type="date"
+                  value={toDate}
+                  onChange={(e) => setToDate(e.target.value)}
+                  className="bg-transparent text-sm font-medium text-slate-600 outline-none cursor-pointer"
+                />
+              </div>
+            </div>
             <button className="px-4 py-2 bg-[var(--color-primary)] text-white rounded-lg text-sm font-semibold shadow-md hover:bg-indigo-900 transition-colors">
               Export Report
             </button>
@@ -151,13 +174,14 @@ export default function PlaneOverview() {
         <div className="px-2">
           <HorizontalTabNavigator
             tabs={[
+              // { key: "load-list", label: "Load List", count: 127 },
               { key: "overview", label: "Execution Overview" },
               {
                 key: "exceptions",
                 label: "Exceptions & Bottlenecks",
                 count: 12,
               },
-              // { key: "carrier", label: "Carrier Performance" },
+              { key: "carrier", label: "Carrier Performance" },
             ]}
             activeTab={activeTab}
             onTabClick={setActiveTab}
@@ -167,6 +191,8 @@ export default function PlaneOverview() {
 
         {/* Global Filters */}
         <GlobalFilters filters={filters} onChange={setFilters} />
+
+        {activeTab === "load-list" && <LoadDashboardTable />}
 
         {activeTab === "overview" && (
           <div className="space-y-8">
@@ -422,14 +448,28 @@ export default function PlaneOverview() {
 
         {/* Placeholder for Carrier Performance */}
         {activeTab === "carrier" && (
-          <div className="flex items-center justify-center p-32 text-slate-400 bg-slate-50 rounded-xl border-2 border-slate-200 border-dashed">
-            <div className="text-center">
-              <div className="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <LayoutDashboard size={24} className="text-slate-300" />
+          <div className="space-y-8">
+            <div className="bg-white rounded-xl shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 overflow-hidden flex flex-col">
+              <div className="px-6 py-4 border-b border-slate-50 flex justify-between items-center bg-white">
+                <h2 className="text-base font-bold text-slate-800 tracking-tight flex items-center gap-2">
+                  <span className="w-1 h-4 rounded-full bg-[var(--color-primary)] block"></span>
+                  Carrier Execution Funnel
+                </h2>
               </div>
-              <h3 className="text-lg font-medium text-slate-500">
-                Work in Progress
-              </h3>
+              <div className="p-6 overflow-x-auto">
+                <FunnelChart data={carrierFunnelStages} />
+              </div>
+            </div>
+            <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+              <UnifiedCard
+                title="Vehicle Mix"
+                valueBoxes={vehicleMix.map((m) => ({
+                  label: `${m.type} (${m.capacity})`,
+                  value: `${m.count} / ${m.volume}`,
+                  color: "var(--color-primary)",
+                  backgroundColor: "#F8F9FC",
+                }))}
+              />
             </div>
           </div>
         )}

@@ -62,30 +62,8 @@ export const MILL_HIERARCHY: Record<string, string[]> = {
 
 export const MILL_OPTIONS = Object.keys(MILL_HIERARCHY);
 
-export const CARRIER_OPTIONS = [
-  { label: "SHRI SHRI BALAJEE ROADLINES", value: "SHRI SHRI BALAJEE ROADLINES" },
-  { label: "SHRI KRISHNA LOGISTICS", value: "SHRI KRISHNA LOGISTICS" },
-  { label: "Vishul Global Pvt Ltd", value: "Vishul Global Pvt Ltd" },
-  { label: "CJ DARCL LOGISTICS LTD.", value: "CJ DARCL LOGISTICS LTD." },
-  { label: "GANESH ROADLINES PVT LTD.", value: "GANESH ROADLINES PVT LTD." },
-  { label: "KATARIA CARRIERS", value: "KATARIA CARRIERS" },
-  { label: "O2 LOGISTICS", value: "O2 LOGISTICS" },
-  { label: "EFC Logistics India Pvt Ltd", value: "EFC Logistics India Pvt Ltd" },
-  { label: "EXIM LOGISTICS PVT. LTD.", value: "EXIM LOGISTICS PVT. LTD." },
-  { label: "RV LOGISTICS", value: "RV LOGISTICS" },
-  { label: "Tirupati Transport Corp.", value: "Tirupati Transport Corp." },
-  { label: "UNION ROADWAYS LTD", value: "UNION ROADWAYS LTD" },
-  { label: "Super Sonic Logistics Pvt. Ltd", value: "Super Sonic Logistics Pvt. Ltd" },
-  { label: "Kataria Transport & CO.", value: "Kataria Transport & CO." },
-  { label: "ASHOK ROAD LINES", value: "ASHOK ROAD LINES" },
-  { label: "ARORA TRANSPORT CORPORATION", value: "ARORA TRANSPORT CORPORATION" },
-  { label: "SAIZAR ENTERPRISE PVT LTD", value: "SAIZAR ENTERPRISE PVT LTD" },
-  { label: "KM TRANS LOGISTICS PVT LTD", value: "KM TRANS LOGISTICS PVT LTD" },
-  { label: "M/S Sagar Infralogistics pvt ltd", value: "M/S Sagar Infralogistics pvt ltd" },
-  { label: "HARIOM LOGISTICS", value: "HARIOM LOGISTICS" },
-  { label: "VAISHNAVI LOGISTICS", value: "VAISHNAVI LOGISTICS" },
-  { label: "Khaitan Logistics Pvt Ltd", value: "Khaitan Logistics Pvt Ltd" },
-  { label: "SHREE JAGANNATH CARRIERS PVT. LTD.", value: "SHREE JAGANNATH CARRIERS PVT. LTD." }
+export const SHIPPER_OPTIONS = [
+  { label: "JSPL Angul", value: "angul" },
 ];
 
 export const SHIP_TO_PARTY_OPTIONS = [

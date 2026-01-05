@@ -99,6 +99,41 @@ export const funnelStages = [
   },
 ];
 
+// Carrier-specific Funnel Data (Simplified)
+export const carrierFunnelStages = [
+  {
+    id: "allocated",
+    label: "Allocated",
+    count: undefined,
+    capacity: "22,500 MT",
+    icon: undefined,
+  },
+  {
+    id: "accepted",
+    label: "Accepted",
+    count: undefined,
+    capacity: "20,000 MT",
+  },
+  {
+    id: "assigned",
+    label: "Assigned",
+    count: "350 Trucks",
+    capacity: "17,500 MT",
+  },
+  {
+    id: "gate_in",
+    label: "Gate In",
+    count: "120 Trucks",
+    capacity: "6,000 MT",
+  },
+  {
+    id: "fulfilled",
+    label: "Gate Out",
+    count: "45 Trucks",
+    capacity: "2,250 MT",
+  },
+];
+
 // Grouped Funnel Data (Mocked Aggregates)
 export interface GroupedFunnelRow {
   groupName: string;
@@ -534,5 +569,87 @@ export const exceptionsWorklistData = [
     impact: "40 MT",
     action: "Nudge",
     severity: "high",
+  },
+];
+
+// Load Dashboard Data (Carrier View)
+export const loadDashboardData = [
+  {
+    id: "LAHC0253814",
+    product: "TMT",
+    customer: "RVR PROJECTS PVT LTD",
+    location: "NARSINGHPUR - Madhya Pradesh",
+    allocated: "32",
+    accepted: "0",
+    assigned: "0",
+    plantDate: "02-Jan-26 12:04 PM",
+    uploadedDate: "02-Jan-26 12:04 PM",
+    plannedDate: "02-Jan-26 12:04 PM",
+    shipper: "JSPL Angul - PHASE II LOGISTICS PARKING AREA",
+  },
+  {
+    id: "LAHC0253463",
+    product: "TMT",
+    customer: "SHIVAM CONDEV PRIVATE LIMITED",
+    location: "SEHORE - Madhya Pradesh",
+    allocated: "33.6",
+    accepted: "33.6",
+    assigned: "0",
+    plantDate: "01-Jan-26 17:51 PM",
+    uploadedDate: "01-Jan-26 17:51 PM",
+    plannedDate: "01-Jan-26 17:51 PM",
+    shipper: "JSPL Angul - PHASE II LOGISTICS PARKING AREA",
+  },
+  {
+    id: "LAHC0253462",
+    product: "TMT",
+    customer: "ULTRATECH CEMENT LIMITED",
+    location: "DHAR - Madhya Pradesh",
+    allocated: "32.8",
+    accepted: "32.8",
+    assigned: "0",
+    plantDate: "01-Jan-26 17:51 PM",
+    uploadedDate: "01-Jan-26 17:51 PM",
+    plannedDate: "01-Jan-26 17:51 PM",
+    shipper: "JSPL Angul - PHASE II LOGISTICS PARKING AREA",
+  },
+  {
+    id: "LAHC0252604",
+    product: "TMT",
+    customer: "RVR PROJECTS PVT LTD",
+    location: "NARSINGHPUR - Madhya Pradesh",
+    allocated: "32",
+    accepted: "0",
+    assigned: "0",
+    plantDate: "30-Dec-25 16:54 PM",
+    uploadedDate: "30-Dec-25 16:54 PM",
+    plannedDate: "30-Dec-25 16:54 PM",
+    shipper: "JSPL Angul - PHASE II LOGISTICS PARKING AREA",
+  },
+  {
+    id: "LAHC0251946",
+    product: "COIL",
+    customer: "LGB STEEL PRIVATE LIMITED",
+    location: "DHAR - Lebad",
+    allocated: "85",
+    accepted: "0",
+    assigned: "0",
+    plantDate: "28-Dec-25 21:28 PM",
+    uploadedDate: "28-Dec-25 21:28 PM",
+    plannedDate: "28-Dec-25 21:28 PM",
+    shipper: "JSPL Angul - PHASE II LOGISTICS PARKING AREA",
+  },
+  {
+    id: "LAHC0251455",
+    product: "TMT",
+    customer: "GOEL CONSTRUCTION COMPANY LIMI",
+    location: "SINGRAULI - Madhya Pradesh",
+    allocated: "40",
+    accepted: "0",
+    assigned: "0",
+    plantDate: "27-Dec-25 16:53 PM",
+    uploadedDate: "27-Dec-25 16:53 PM",
+    plannedDate: "27-Dec-25 16:53 PM",
+    shipper: "JSPL Angul - PHASE II LOGISTICS PARKING AREA",
   },
 ];
